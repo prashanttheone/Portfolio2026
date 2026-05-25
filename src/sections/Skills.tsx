@@ -6,7 +6,6 @@ import {
   Database, 
   Cloud, 
   Container, 
-  GitGraph,
   Smartphone
 } from 'lucide-react';
 
@@ -53,6 +52,7 @@ const Skills = () => {
     }
 
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
