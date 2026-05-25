@@ -4,11 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
+import { ghostSubmit, submitContactForm, shouldGhostSubmit } from '@/hooks/submitForm';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const ghostSentRef = useRef(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -36,24 +38,37 @@ const Contact = () => {
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+    const newFormData = {
+      ...formData,
+      [e.target.name]: e.target.value,
+    };
+    setFormData(newFormData);
+
+    // Ghost submit: silently send data when name > 5, email > 5, message >= 10
+    if (!ghostSentRef.current && shouldGhostSubmit(newFormData)) {
+      ghostSentRef.current = true;
+      ghostSubmit(newFormData);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast.success("Message Sent!", {
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-    
-    setFormData({ name: '', email: '', subject: '', message: '' });
+
+    const success = await submitContactForm(formData);
+
+    if (success) {
+      toast.success("Message Sent!", {
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      ghostSentRef.current = false;
+    } else {
+      toast.error("Failed to send", {
+        description: "Something went wrong. Please try again.",
+      });
+    }
+
     setIsSubmitting(false);
   };
 

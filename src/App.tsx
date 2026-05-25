@@ -1,3 +1,4 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
@@ -7,9 +8,10 @@ import Projects from './sections/Projects';
 import Experience from './sections/Experience';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import Admin from './sections/getmessageData/Admin';
 import './App.css';
 
-function App() {
+function Portfolio() {
   return (
     <div className="min-h-screen bg-dark text-white">
       <Navigation />
@@ -24,6 +26,18 @@ function App() {
       <Footer />
       <Toaster position="bottom-right" />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+      <Toaster position="bottom-right" />
+    </BrowserRouter>
   );
 }
 
