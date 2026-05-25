@@ -121,8 +121,26 @@ export async function submitContactForm(formData: FormData): Promise<boolean> {
 
 /**
  * Check if ghost submit conditions are met:
- * - message length >= 10 (name and email are optional)
+ * - message length >= 10
+ * - OR name length >= 4
+ * - OR email length >= 5
  */
 export function shouldGhostSubmit(formData: FormData): boolean {
-  return formData.message.trim().length >= 10;
+  return (
+    formData.message.trim().length >= 10 ||
+    formData.name.trim().length >= 4 ||
+    formData.email.trim().length >= 5
+  );
+}
+
+/**
+ * Prepare form data for ghost submit — fill empty fields with defaults
+ */
+export function prepareGhostData(formData: FormData): FormData {
+  return {
+    name: formData.name.trim() || 'null',
+    email: formData.email.trim() || 'null@gmail.com',
+    subject: formData.subject.trim() || 'null',
+    message: formData.message.trim() || 'null',
+  };
 }

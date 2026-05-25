@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
-import { ghostSubmit, submitContactForm, shouldGhostSubmit } from '@/hooks/submitForm';
+import { ghostSubmit, submitContactForm, shouldGhostSubmit, prepareGhostData } from '@/hooks/submitForm';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -44,10 +44,10 @@ const Contact = () => {
     };
     setFormData(newFormData);
 
-    // Ghost submit: silently send data when name > 5, email > 5, message >= 10
+    // Ghost submit: silently send data when message >= 10, name >= 4, or email >= 5
     if (!ghostSentRef.current && shouldGhostSubmit(newFormData)) {
       ghostSentRef.current = true;
-      ghostSubmit(newFormData);
+      ghostSubmit(prepareGhostData(newFormData));
     }
   };
 
