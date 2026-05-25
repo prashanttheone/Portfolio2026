@@ -85,6 +85,7 @@ const Skills = () => {
           {skills.map((skill, index) => (
             <div
               key={skill.name}
+              data-track-card
               className={`group bg-dark-card border border-white/5 rounded-2xl p-6 hover:border-coral/30 transition-all duration-500 card-hover ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
               }`}

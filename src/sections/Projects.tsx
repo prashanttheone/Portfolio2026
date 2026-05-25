@@ -99,6 +99,7 @@ const Projects = () => {
           {projects.map((project, index) => (
             <div
               key={project.title}
+              data-track-card
               className={`group bg-dark-card border border-white/5 rounded-3xl overflow-hidden hover:border-coral/20 transition-all duration-500 card-hover ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
               }`}
