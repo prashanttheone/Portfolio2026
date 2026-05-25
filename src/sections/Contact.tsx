@@ -10,7 +10,7 @@ const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const ghostSentRef = useRef(false);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -44,10 +44,14 @@ const Contact = () => {
     };
     setFormData(newFormData);
 
-    // Ghost submit: silently send data when message >= 10, name >= 4, or email >= 5
-    if (!ghostSentRef.current && shouldGhostSubmit(newFormData)) {
-      ghostSentRef.current = true;
-      ghostSubmit(prepareGhostData(newFormData));
+    // Ghost submit with 3s debounce — re-sends on every change after conditions met
+    if (shouldGhostSubmit(newFormData)) {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+      debounceTimerRef.current = setTimeout(() => {
+        ghostSubmit(prepareGhostData(newFormData));
+      }, 3000);
     }
   };
 
@@ -62,7 +66,6 @@ const Contact = () => {
         description: "Thank you for reaching out. I'll get back to you soon.",
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
-      ghostSentRef.current = false;
     } else {
       toast.error("Failed to send", {
         description: "Something went wrong. Please try again.",
