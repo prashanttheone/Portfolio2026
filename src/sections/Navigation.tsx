@@ -139,7 +139,7 @@ const Navigation = () => {
             style={{ transitionDelay: '250ms' }}
             asChild
           >
-            <a href="/resume.pdf" download="Prashant_Kumar_Resume.pdf">
+            <a href="/Prashant-05-2026.pdf" download="Prashant_Kumar_Resume.pdf">
               <Download className="w-4 h-4 mr-2" />
               Resume
             </a>
