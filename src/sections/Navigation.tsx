@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackButtonClick } from '../utils/analytics';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -69,7 +70,7 @@ const Navigation = () => {
                 className="border-coral/50 text-coral hover:bg-coral/10 font-medium px-5 py-2 rounded-lg transition-all duration-300"
                 asChild
               >
-                <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf">
+                <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf" onClick={() => trackButtonClick('Resume Desktop', 'Navigation')}>
                   <Download className="w-4 h-4 mr-2" />
                   Resume
                 </a>
@@ -78,7 +79,7 @@ const Navigation = () => {
                 className="btn-gradient text-white font-medium px-6 py-2 rounded-lg hover:brightness-110 transition-all duration-300"
                 asChild
               >
-                <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')}>
+                <a href="#contact" onClick={(e) => { handleNavClick(e, '#contact'); trackButtonClick('Hire Me Desktop', 'Navigation'); }}>
                   Hire Me
                 </a>
               </Button>
@@ -135,7 +136,7 @@ const Navigation = () => {
             style={{ transitionDelay: '250ms' }}
             asChild
           >
-            <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf">
+            <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf" onClick={() => trackButtonClick('Resume Mobile', 'Navigation')}>
               <Download className="w-4 h-4 mr-2" />
               Resume
             </a>
@@ -148,7 +149,7 @@ const Navigation = () => {
             style={{ transitionDelay: '300ms' }}
             asChild
           >
-            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')}>
+            <a href="#contact" onClick={(e) => { handleNavClick(e, '#contact'); trackButtonClick('Hire Me Mobile', 'Navigation'); }}>
               Hire Me
             </a>
           </Button>

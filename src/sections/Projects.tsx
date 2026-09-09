@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackSectionView, trackProjectInteraction } from '../utils/analytics';
 
 interface Project {
   title: string;
@@ -65,6 +66,7 @@ const Projects = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          trackSectionView('Projects');
           observer.unobserve(entry.target);
         }
       },
@@ -129,7 +131,7 @@ const Projects = () => {
                       className="btn-gradient text-white"
                       asChild
                     >
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackProjectInteraction(project.title, project.liveUrl?.includes('play.google.com') ? 'Playstore' : 'Live Demo')}>
                         <ExternalLink className="w-4 h-4 mr-2" />
                         {project.liveUrl.includes('play.google.com') ? 'View on Playstore' : 'Live Demo'}
                       </a>
@@ -142,7 +144,7 @@ const Projects = () => {
                       className="border-white/30 text-white hover:bg-white/10"
                       asChild
                     >
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackProjectInteraction(project.title, 'Github Code')}>
                         <Github className="w-4 h-4 mr-2" />
                         Code
                       </a>

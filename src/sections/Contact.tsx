@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { ghostSubmit, submitContactForm, shouldGhostSubmit, prepareGhostData } from '@/hooks/submitForm';
+import { trackSectionView } from '../utils/analytics';
 
 const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -24,6 +25,7 @@ const Contact = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          trackSectionView('Contact');
           observer.unobserve(entry.target);
         }
       },

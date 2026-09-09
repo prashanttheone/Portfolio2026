@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Code2, Users, Briefcase, Smartphone } from 'lucide-react';
+import { Code2, Users, Smartphone } from 'lucide-react';
+import { trackSectionView } from '../utils/analytics';
 
 const About = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -10,6 +11,7 @@ const About = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          trackSectionView('About');
           observer.unobserve(entry.target);
         }
       },

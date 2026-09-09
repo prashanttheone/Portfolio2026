@@ -8,6 +8,7 @@ import {
   Container, 
   Smartphone
 } from 'lucide-react';
+import { trackSectionView } from '../utils/analytics';
 
 interface Skill {
   name: string;
@@ -34,6 +35,7 @@ const Skills = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          trackSectionView('Skills');
           observer.unobserve(entry.target);
         }
       },

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackSectionView, trackButtonClick } from '../utils/analytics';
 
 const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -11,6 +12,22 @@ const Hero = () => {
     if (content) {
       content.style.opacity = '1';
     }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          trackSectionView('Hero');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   const scrollToProjects = () => {
@@ -88,13 +105,13 @@ const Hero = () => {
           style={{ animationDelay: '1s' }}
         >
           <Button
-            onClick={scrollToProjects}
+            onClick={() => { scrollToProjects(); trackButtonClick('View My Work', 'Hero'); }}
             className="btn-gradient text-white font-medium px-8 py-6 text-lg rounded-xl hover:brightness-110 transition-all duration-300 hover:scale-[1.02]"
           >
             View My Work
           </Button>
           <Button
-            onClick={scrollToContact}
+            onClick={() => { scrollToContact(); trackButtonClick('Get In Touch', 'Hero'); }}
             variant="outline"
             className="border-white/30 text-white font-medium px-8 py-6 text-lg rounded-xl hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]"
           >
