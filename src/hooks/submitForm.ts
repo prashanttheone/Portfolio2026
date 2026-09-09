@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const API_URL = 'https://vhs.erpvidyasetu.com/api/portfolio/message';
+const API_URL = 'https://server.visionbookspublisher.com/api/portfolio/message';
 //  const API_URL = 'http://0.0.0.0:5000/api/portfolio/message'
 // Get device ID from localStorage (same as analytics)
 function getDeviceId(): string {
