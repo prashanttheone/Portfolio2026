@@ -26,7 +26,7 @@ const Navigation = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
-    
+
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -36,17 +36,16 @@ const Navigation = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
             ? 'bg-dark/90 backdrop-blur-lg border-b border-white/5'
             : 'bg-transparent'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <a 
-              href="#hero" 
+            <a
+              href="#hero"
               onClick={(e) => handleNavClick(e, '#hero')}
               className="font-heading text-xl font-bold text-white hover:text-coral transition-colors duration-300"
             >
@@ -70,7 +69,7 @@ const Navigation = () => {
                 className="border-coral/50 text-coral hover:bg-coral/10 font-medium px-5 py-2 rounded-lg transition-all duration-300"
                 asChild
               >
-                <a href="/resume.pdf" download="Prashant_Kumar_Resume.pdf">
+                <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf">
                   <Download className="w-4 h-4 mr-2" />
                   Resume
                 </a>
@@ -103,12 +102,11 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
-          isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
-        }`}
+        className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+          }`}
       >
         {/* Backdrop */}
-        <div 
+        <div
           className="absolute inset-0 bg-dark/95 backdrop-blur-lg"
           onClick={() => setIsMobileMenuOpen(false)}
         />
@@ -120,36 +118,33 @@ const Navigation = () => {
               key={link.label}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className={`font-heading text-2xl font-semibold text-white hover:text-coral transition-all duration-300 ${
-                isMobileMenuOpen 
-                  ? 'opacity-100 translate-y-0' 
+              className={`font-heading text-2xl font-semibold text-white hover:text-coral transition-all duration-300 ${isMobileMenuOpen
+                  ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-4'
-              }`}
+                }`}
               style={{ transitionDelay: `${index * 50}ms` }}
             >
               {link.label}
             </a>
           ))}
           <Button
-            className={`btn-gradient text-white font-medium px-8 py-3 rounded-xl hover:brightness-110 transition-all duration-300 mt-4 ${
-              isMobileMenuOpen 
-                ? 'opacity-100 translate-y-0' 
+            className={`btn-gradient text-white font-medium px-8 py-3 rounded-xl hover:brightness-110 transition-all duration-300 mt-4 ${isMobileMenuOpen
+                ? 'opacity-100 translate-y-0'
                 : 'opacity-0 translate-y-4'
-            }`}
+              }`}
             style={{ transitionDelay: '250ms' }}
             asChild
           >
-            <a href="/Prashant-05-2026.pdf" download="Prashant_Kumar_Resume.pdf">
+            <a href="/Prashant-Dev-08-2026.pdf" download="Prashant-Dev-08-2026.pdf">
               <Download className="w-4 h-4 mr-2" />
               Resume
             </a>
           </Button>
           <Button
-            className={`btn-gradient text-white font-medium px-8 py-3 rounded-xl hover:brightness-110 transition-all duration-300 mt-2 ${
-              isMobileMenuOpen 
-                ? 'opacity-100 translate-y-0' 
+            className={`btn-gradient text-white font-medium px-8 py-3 rounded-xl hover:brightness-110 transition-all duration-300 mt-2 ${isMobileMenuOpen
+                ? 'opacity-100 translate-y-0'
                 : 'opacity-0 translate-y-4'
-            }`}
+              }`}
             style={{ transitionDelay: '300ms' }}
             asChild
           >

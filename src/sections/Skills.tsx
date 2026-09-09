@@ -12,24 +12,21 @@ import {
 interface Skill {
   name: string;
   icon: React.ElementType;
-  level: number;
-  color: string;
 }
 
 const Skills = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [animatedLevels, setAnimatedLevels] = useState<number[]>([]);
 
   const skills: Skill[] = [
-    { name: 'React / Next.js', icon: Code2, level: 92, color: '#ff5a65' },
-    { name: 'React Native', icon: Smartphone, level: 90, color: '#ff5a65' },
-    { name: 'JavaScript / TypeScript', icon: FileType, level: 90, color: '#ff5a65' },
-    { name: 'Node.js / Express.js', icon: Server, level: 88, color: '#ff5a65' },
-    { name: 'PostgreSQL / MongoDB', icon: Database, level: 85, color: '#ff5a65' },
-    { name: 'Firebase / Firestore', icon: Database, level: 88, color: '#ff5a65' },
-    { name: 'AWS / GCP', icon: Cloud, level: 80, color: '#ff5a65' },
-    { name: 'Docker / CI/CD', icon: Container, level: 78, color: '#ff5a65' },
+    { name: 'React / Next.js', icon: Code2 },
+    { name: 'React Native', icon: Smartphone },
+    { name: 'JavaScript / TypeScript', icon: FileType },
+    { name: 'Node.js / Express.js / Nest.js', icon: Server },
+    { name: 'PostgreSQL / MongoDB', icon: Database },
+    { name: 'Firebase / Firestore', icon: Database },
+    { name: 'AWS / GCP', icon: Cloud },
+    { name: 'Docker / CI/CD', icon: Container },
   ];
 
   useEffect(() => {
@@ -37,10 +34,6 @@ const Skills = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Animate progress bars
-          setTimeout(() => {
-            setAnimatedLevels(skills.map(s => s.level));
-          }, 500);
           observer.unobserve(entry.target);
         }
       },
@@ -97,26 +90,9 @@ const Skills = () => {
               </div>
 
               {/* Skill Name */}
-              <h3 className="font-heading font-semibold text-white mb-3">
+              <h3 className="font-heading font-semibold text-white">
                 {skill.name}
               </h3>
-
-              {/* Progress Bar */}
-              <div className="relative">
-                <div className="flex justify-between text-sm mb-2">
-                  <span className="text-gray-500">Proficiency</span>
-                  <span className="text-coral font-medium">{skill.level}%</span>
-                </div>
-                <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-coral-light to-coral rounded-full transition-all duration-1500 ease-out"
-                    style={{ 
-                      width: isVisible ? `${animatedLevels[index] || 0}%` : '0%',
-                      transitionDelay: `${index * 100 + 500}ms`
-                    }}
-                  />
-                </div>
-              </div>
             </div>
           ))}
         </div>

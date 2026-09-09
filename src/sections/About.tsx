@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Code2, Users, Briefcase } from 'lucide-react';
+import { Code2, Users, Briefcase, Smartphone } from 'lucide-react';
 
 const About = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -24,9 +24,9 @@ const About = () => {
   }, []);
 
   const stats = [
-    { icon: Briefcase, value: '2+', label: 'Years Experience' },
-    { icon: Code2, value: '10+', label: 'Projects Delivered' },
-    { icon: Users, value: '5+', label: 'Clients Served' },
+    { icon: Smartphone, value: '5+', label: 'Play Store Apps' },
+    { icon: Code2, value: '40+', label: 'Projects Delivered' },
+    { icon: Users, value: '15k+', label: 'Active Users' },
   ];
 
   return (
@@ -86,16 +86,15 @@ const About = () => {
             <div className="space-y-4 text-gray-400 leading-relaxed mb-10">
               <p>
                 I'm a Full-Stack React Native Developer with hands-on experience building 
-                production-grade mobile and web applications. I specialize in React Native, 
-                Next.js, Node.js, and cloud technologies like Firebase and AWS. I've built 
-                AI-driven conversational systems, multi-tenant ERP platforms, and high-traffic 
-                e-commerce solutions.
+                production-grade mobile and web applications. In my short professional career, 
+                I have successfully launched <span className="gradient-text-accent font-semibold">5+ apps on the Play Store</span>, built more than <span className="gradient-text-accent font-semibold">10+ SaaS, 
+                ERP, and CMS platforms</span>, and developed over <span className="gradient-text-accent font-semibold">30 individual websites</span>.
               </p>
               <p>
-                I'm passionate about scalable architecture, clean code, and delivering 
-                end-to-end solutions — from designing database schemas to deploying CI/CD 
-                pipelines. I thrive in fast-paced environments and love solving complex 
-                engineering challenges.
+                My applications collectively serve over <span className="gradient-text-accent font-semibold">15,000 active users</span>. I specialize in 
+                scalable architecture, clean code, and delivering end-to-end solutions — from 
+                designing database schemas to deploying CI/CD pipelines. I thrive in fast-paced 
+                environments and love solving complex engineering challenges.
               </p>
             </div>
 

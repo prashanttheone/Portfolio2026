@@ -24,33 +24,39 @@ const Projects = () => {
       liveUrl: 'https://app.aurali.co',
     },
     {
-      title: 'Waqin AI — Multi-Tenant CRM + ERP',
-      description: 'Scalable multi-tenant CRM + ERP ecosystem with modular architecture, configurable workflows for inventory, sales pipelines, analytics, and AI-powered automation.',
-      image: '/project-dashboard.jpg',
-      tags: ['Next.js', 'React Native', 'Node.js', 'PostgreSQL', 'AI'],
-    
+      title: 'Waqin ERP — Multi-Tenant SaaS',
+      description: 'A comprehensive multi-tenant SaaS ERP platform enabling business owners to manage any category of business, seamlessly handle end-user customers, and organize team data securely.',
+      image: '/waqinai.png',
+      tags: ['SaaS', 'ERP', 'Multi-Tenant', 'Next.js', 'Node.js'],
     },
     {
-      title: 'Edusparsh ERP Ecosystem',
-      description: 'Full ERP modules for attendance, fees, scheduling, and academic workflows with validated API layers and React Native apps featuring offline caching and high-performance rendering.',
-      image: '/project-ecommerce.jpg',
-      tags: ['Next.js', 'React Native', 'PostgreSQL', 'REST APIs'],
-      liveUrl: 'https://www.edusparsh.com/',
+      title: 'Vidya Setu School ERP & CMS',
+      description: 'Multi-school management platform handling attendance, content, exams, fee payments, and payroll. Available on web and app.',
+      image: '/VidyaSetu.png',
+      tags: ['ERP', 'CMS', 'Android', 'Web'],
+      liveUrl: 'https://play.google.com/store/apps/details?id=com.erpvidyasetu.app',
     },
     {
       title: 'VisionBooks Publisher — E-commerce + ERP',
       description: 'End-to-end e-commerce platform with CMS, product management, cart, checkout, order lifecycle, and delivery workflows with SMS, WhatsApp, and email notifications. Used by 10K+ customers.',
-      image: '/project-banking.jpg',
+      image: '/visionHealthscience.png',
       tags: ['Next.js', 'Node.js', 'CMS', 'Payments', 'Notifications'],
       liveUrl: 'https://www.visionbookspublisher.com/',
       
     },
     {
-      title: 'Sales Tracking & CMS Platform',
-      description: 'AI-driven sales tracking app with CMS, location-based auto expense books, order fraud detection, employee performance metrics powered by AI analytics, billing automation, and WhatsApp integration for reminders & follow-ups.',
-      image: '/project-dashboard.jpg',
-      tags: ['Next.js', 'Node.js', 'AI/ML', 'WhatsApp API', 'PostgreSQL', 'Maps'],
-      githubUrl: '#',
+      title: 'Waqyo — AI-Powered Performance Marketing',
+      description: 'Waqyo connects your advertising, social conversations, leads, sales, CRM and ERP into one intelligent growth engine, so every campaign, conversation, and rupee feeds one decision. Seamlessly manage WhatsApp Business, Instagram, and Facebook Messenger.',
+      image: '/wayo_whatsapp.png',
+      tags: ['Next.js', 'Nest.js', 'PostgreSQL', 'Meta Tech Provider', 'LangChain', 'Vector Workflow'],
+      liveUrl: 'https://waqyo.com/',
+    },
+    {
+      title: 'Vision Sales App Tracking',
+      description: 'Employee offline/online application for checking route records and managing Vision sales.',
+      image: '/Vision.png',
+      tags: ['Android', 'Sales Tracking', 'Offline First'],
+      liveUrl: 'https://play.google.com/store/apps/details?id=com.visionbookspublisher.salesapp',
     },
   ];
 
@@ -125,7 +131,7 @@ const Projects = () => {
                     >
                       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="w-4 h-4 mr-2" />
-                        Live Demo
+                        {project.liveUrl.includes('play.google.com') ? 'View on Playstore' : 'Live Demo'}
                       </a>
                     </Button>
                   )}
